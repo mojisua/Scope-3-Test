@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Digital Form Guide – COVER Page</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      display: flex;
+      height: 100vh;
+    }
+    #left {
+      flex: 2;
+      position: relative;
+      background: #f3f4f6;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      overflow: auto;
+      padding: 16px;
+    }
+    #right {
+      flex: 1;
+      border-left: 1px solid #ddd;
+      padding: 16px;
+      overflow-y: auto;
+    }
+    img.guide-img {
+      max-width: 100%;
+      height: auto;
+      border: 1px solid #ccc;
+    }
+    .hotspot {
+      position: absolute;
+      border: 2px solid rgba(0, 123, 255, 0.7);
+      background: rgba(0, 123, 255, 0.08);
+      cursor: pointer;
+    }
+    .hotspot:hover {
+      background: rgba(0, 123, 255, 0.18);
+    }
+    .field-tag {
+      font-size: 11px;
+      background: #007bff;
+      color: white;
+      padding: 1px 4px;
+      position: absolute;
+      transform: translate(-50%, -100%);
+      white-space: nowrap;
+    }
+    h2 {
+      margin-top: 0;
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 11px;
+      margin-right: 4px;
+    }
+    .editable {
+      background: #e6f4ea;
+      color: #137333;
+      border: 1px solid #a8dab5;
+    }
+    .readonly {
+      background: #fce8e6;
+      color: #c5221f;
+      border: 1px solid #f4b4af;
+    }
+    ul {
+      padding-left: 18px;
+    }
+    .small {
+      font-size: 12px;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+
+<div id="left">
+  <!-- Replace src with your actual COVER screenshot path -->
+  <img id="coverImg" class="guide-img" src="cover-page.png" alt="COVER page" />
+  <!-- Hotspots are absolutely positioned over the image using percentage coordinates -->
+
+  <!-- Project Name (editable) -->
+  <div class="hotspot" data-field="project-name"
+       style="left:10%; top:14%; width:80%; height:5%;"></div>
+  <div class="field-tag" style="left:10%; top:14%;">Project Name</div>
+
+  <!-- Project ID (read-only) -->
+  <div class="hotspot" data-field="project-id"
+       style="left:10%; top:22%; width:80%; height:5%;"></div>
+  <div class="field-tag" style="left:10%; top:22%;">Project ID</div>
+
+  <!-- Project Start Date (editable) -->
+  <div class="hotspot" data-field="project-start-date"
+       style="left:10%; top:31%; width:35%; height:5%;"></div>
+  <div class="field-tag" style="left:10%; top:31%;">Project Start Date</div>
+
+  <!-- Issuing Period Start & End Date (editable) -->
+  <div class="hotspot" data-field="issuing-period"
+       style="left:10%; top:40%; width:80%; height:6%;"></div>
+  <div class="field-tag" style="left:10%; top:40%;">Issuing Period Start & End Date</div>
+
+  <!-- Submission Purpose (editable radio buttons) -->
+  <div class="hotspot" data-field="submission-purpose"
+       style="left:10%; top:50%; width:80%; height:8%;"></div>
+  <div class="field-tag" style="left:10%; top:50%;">Submission Purpose</div>
+
+  <!-- Document Version (editable) -->
+  <div class="hotspot" data-field="document-version"
+       style="left:10%; top:62%; width:80%; height:5%;"></div>
+  <div class="field-tag" style="left:10%; top:62%;">Document Version</div>
+
+  <!-- First Issue Date (editable) -->
+  <div class="hotspot" data-field="first-issue-date"
+       style="left:10%; top:70%; width:80%; height:5%;"></div>
+  <div class="field-tag" style="left:10%; top:70%;">First Issue Date</div>
+
+  <!-- Last Issue Date (editable) -->
+  <div class="hotspot" data-field="last-issue-date"
+       style="left:10%; top:78%; width:80%; height:5%;"></div>
+  <div class="field-tag" style="left:10%; top:78%;">Last Issue Date</div>
+
+  <!-- Standard Version (editable) -->
+  <div class="hotspot" data-field="standard-version"
+       style="left:10%; top:86%; width:80%; height:5%;"></div>
+  <div class="field-tag" style="left:10%; top:86%;">Standard Version</div>
+</div>
+
+<div id="right">
+  <h2>COVER Page – Field Guide</h2>
+  <p class="small">
+    Click any highlighted area on the screenshot to see what it does and how to complete it.
+  </p>
+  <div id="fieldInfo">
+    <p>Select a field on the left to view guidance.</p>
+  </div>
+</div>
+
+<script>
+  // Configuration for each field: editable vs read-only + help text
+  const fieldDefinitions = {
+    "project-name": {
+      label: "Project Name",
+      editable: true,
+      description: `
+        Enter the full project title as it should appear in the registry.
+        Avoid internal abbreviations or codes that external stakeholders may not understand.
+      `,
+      tips: [
+        "Use official project naming conventions from your organization.",
+        "Include geographic qualifier if there are multiple similar projects."
+      ]
+    },
+    "project-id": {
+      label: "Project ID",
+      editable: false,
+      description: `
+        This is the registry-assigned project identifier. It is **read-only** in this form.
+        Use it when referencing the project in correspondence or other systems.
+      `,
+      tips: [
+        "Do not attempt to change this ID; edits must be requested through registry support if ever required.",
+        "Use this ID in filenames and internal trackers for easy cross-referencing."
+      ]
+    },
+    "project-start-date": {
+      label: "Project Start Date",
+      editable: true,
+      description: `
+        Specify the date when project activities officially began according to the methodology definition.
+      `,
+      tips: [
+        "Use the DD-MMM-YYYY format (e.g., 01-Jan-2022).",
+        "Ensure consistency with supporting documentation and contracts."
+      ]
+    },
+    "issuing-period": {
+      label: "Issuing Period – Start & End Date",
+      editable: true,
+      description: `
+        Define the crediting period for this issuance: the first and last day for which emission reductions or removals are claimed.
+      `,
+      tips: [
+        "Check that the period does not overlap with any previous issuance for the same project.",
+        "Align with monitoring and verification reports for this period."
+      ]
+    },
+    "submission-purpose": {
+      label: "Submission Purpose",
+      editable: true,
+      description: `
+        Select the reason for this submission (e.g., Listing, Validation Approval, Resubmission/Update).
+        This controls how the registry processes and reviews the document.
+      `,
+      tips: [
+        "Choose 'Validation Approval' for first-time validation and crediting.",
+        "Use 'Resubmission/Update' when responding to corrective action requests or updating previous submissions."
+      ]
+    },
+    "document-version": {
+      label: "Document Version",
+      editable: true,
+      description: `
+        Internal version number of this document (e.g., v1, v2, v3).
+        Helps track changes between submissions.
+      `,
+      tips: [
+        "Increment the version each time you resubmit to the registry.",
+        "Keep a matching version number in your local file name."
+      ]
+    },
+    "first-issue-date": {
+      label: "First Issue Date",
+      editable: true,
+      description: `
+        Date on which this version was first submitted to the registry for this issuance cycle.
+      `,
+      tips: [
+        "Use the date of initial upload or formal submission, not the draft creation date.",
+        "Keep this aligned with your internal records of submission."
+      ]
+    },
+    "last-issue-date": {
+      label: "Last Issue Date",
+      editable: true,
+      description: `
+        Date associated with the final issuance for this crediting period (if applicable).
+      `,
+      tips: [
+        "May match or follow the approval date from the registry.",
+        "Leave blank if this is the first and only issuance so far, depending on program rules."
+      ]
+    },
+    "standard-version": {
+      label: "Standard Version",
+      editable: true,
+      description: `
+        Select the applicable version of the carbon standard (e.g., SCS Standard V1.9).
+        This defines which rules and requirements apply.
+      `,
+      tips: [
+        "Confirm the correct version with your validation/verification body (VVB).",
+        "Ensure your monitoring plan and calculations reference the same standard version."
+      ]
+    }
+  };
+
+  const fieldInfo = document.getElementById("fieldInfo");
+
+  function renderFieldInfo(fieldKey) {
+    const f = fieldDefinitions[fieldKey];
+    if (!f) return;
+
+    const tipsHtml = f.tips
+      ? "<ul>" + f.tips.map(t => `<li>${t}</li>`).join("") + "</ul>"
+      : "";
+
+    fieldInfo.innerHTML = `
+      <h3>${f.label}</h3>
+      <p>
+        <span class="badge ${f.editable ? "editable" : "readonly"}">
+          ${f.editable ? "Editable" : "Read-only"}
+        </span>
+      </p>
+      <p>${f.description}</p>
+      ${tipsHtml}
+    `;
+  }
+
+  document.querySelectorAll(".hotspot").forEach(hs => {
+    hs.addEventListener("click", () => {
+      const key = hs.getAttribute("data-field");
+      renderFieldInfo(key);
+    });
+  });
+</script>
+
+</body>
+</html>
